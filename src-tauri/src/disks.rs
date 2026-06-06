@@ -13,27 +13,30 @@ pub struct DiskInfo {
 
 #[tauri::command]
 pub fn get_disks(filter_type: String) -> Vec<DiskInfo> {
-    // Вызываем системную утилиту Linux
     let output = Command::new("df")
         .arg("-h")
         .output()
         .expect("failed to execute df -h");
 
     let stdout = String::from_utf8_lossy(&output.stdout);
-    let mut disks = Vec::new();
+    let mut disks: Vec<DiskInfo> = Vec::new();
 
-    // Читаем вывод df -h построчно, пропускаем заголовок
     for line in stdout.lines().skip(1) {
         let parts: Vec<&str> = line.split_whitespace().collect();
         if parts.len() >= 6 {
             let filesystem = parts[0].to_string();
 
-            // Логика фильтрации прямо в Rust
+            // Фильтрация по типу
             if filter_type == "physical" && !filesystem.starts_with("/dev/") {
-                continue; // Пропускаем виртуальные
+                continue;
             }
             if filter_type == "virtual" && filesystem.starts_with("/dev/") {
-                continue; // Пропускаем физические
+                continue;
+            }
+
+            // ФИКС ДЛЯ BTRFS: если мы смотрим физические диски, убираем дубликаты разделов
+            if filter_type == "physical" && disks.iter().any(|d| d.filesystem == filesystem) {
+                continue; // Пропускаем дубликат раздела (субфраншизы Btrfs)
             }
 
             disks.push(DiskInfo {

@@ -15,7 +15,7 @@ interface DiskInfo {
 
 export function Disks() {
   const [disks, setDisks] = useState<DiskInfo[]>([]);
-  const [diskFilter, setDiskFilter] = useState<DiskFilter>("all");
+  const [diskFilter, setDiskFilter] = useState<DiskFilter>("physical");
 
   const fetchDisks = async (filter: DiskFilter) => {
     try {
