@@ -1,0 +1,150 @@
+/* Шапка фичи дисков */
+.disks-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  gap: 20px;
+}
+
+.disks-title-group p {
+  margin: 0;
+}
+
+/* Панель переключателей фильтра справа сверху */
+.filter-buttons {
+  display: flex;
+  background-color: #1a1a1e;
+  padding: 4px;
+  border-radius: 8px;
+  border: 1px solid #29292e;
+  gap: 4px;
+}
+
+/* Кнопки внутри панели переключателей */
+.filter-btn {
+  background: none;
+  border: none;
+  color: #a8a8b3;
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.filter-btn:hover {
+  color: #e1e1e6;
+  background-color: #29292e;
+}
+
+.filter-btn.active {
+  background-color: #29292e;
+  color: #ffffff;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* Кнопка "Обновить" */
+.refresh-btn {
+  background-color: #29292e;
+  color: white;
+  border: 1px solid #3e3e44;
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+  transition: background 0.2s;
+}
+
+.refresh-btn:hover {
+  background-color: #3e3e44;
+}
+
+/* Нативная темная таблица дисков */
+.disk-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  background-color: #1a1a1e;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #29292e;
+}
+
+.disk-table th, .disk-table td {
+  padding: 12px 16px;
+  text-align: left;
+}
+
+.disk-table th {
+  background-color: #29292e;
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.disk-table tr {
+  border-bottom: 1px solid #29292e;
+}
+
+.disk-table tr:last-child {
+  border-bottom: none;
+}
+
+.disk-table tr:hover {
+  background-color: #222226;
+}
+
+/* Стили ячеек */
+.disk-filesystem {
+  color: #e1e1e6;
+  font-weight: 500;
+}
+
+.disk-mounted {
+  color: #7c7c8a;
+}
+
+/* Контейнер для прогресс-бара заполненности */
+.progress-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 160px;
+}
+
+.progress-bar-bg {
+  flex: 1;
+  background-color: #29292e;
+  height: 8px;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  background-color: #00875f;
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.3s ease;
+}
+
+/* Подсветка красным, если раздел забит более чем на 85% */
+.progress-bar-fill.warning {
+  background-color: #c53030;
+}
+
+/* Текст процента у прогресс-бара */
+.progress-text {
+  font-size: 12px;
+  min-width: 35px;
+}
+
+/* Пустая строка таблицы при отсутствии данных */
+.disk-empty-row {
+  text-align: center;
+  color: #7c7c8a;
+  padding: 20px;
+}
